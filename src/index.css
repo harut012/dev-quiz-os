@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* Custom Anti-Gravity Styles */
+@layer base {
+  :root {
+    --primary: #6366f1;
+    --secondary: #ec4899;
+    --bg-dark: #050505;
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+  }
+
+  body {
+    @apply bg-[#050505] text-white antialiased min-h-screen overflow-x-hidden;
+    background: 
+      radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+      #050505;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-2xl border border-white/10 rounded-[2.5rem] shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)];
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+  }
+
+  .btn-primary {
+    @apply px-8 py-4 bg-indigo-600 hover:bg-indigo-500 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg shadow-indigo-500/20 flex items-center justify-center;
+  }
+
+  .btn-outline {
+    @apply px-6 py-4 border border-white/10 hover:bg-white/5 rounded-2xl font-medium transition-all duration-300;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .progress-bg {
+    @apply h-1.5 w-full bg-white/10 rounded-full overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-indigo-500 transition-all duration-100 ease-linear;
+  }
+}
